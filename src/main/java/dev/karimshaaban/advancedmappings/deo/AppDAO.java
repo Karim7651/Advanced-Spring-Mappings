@@ -3,6 +3,7 @@ package dev.karimshaaban.advancedmappings.deo;
 import dev.karimshaaban.advancedmappings.entity.Course;
 import dev.karimshaaban.advancedmappings.entity.Instructor;
 import dev.karimshaaban.advancedmappings.entity.InstructorDetail;
+import dev.karimshaaban.advancedmappings.entity.Student;
 
 import java.util.List;
 
@@ -22,4 +23,11 @@ public interface AppDAO {
     void save(Course theCourse);
 
     Course findCourseAndReviewsByCourseId(int theId);
+    Course findCourseAndStudentsByCourseId(int theId);
+
+    Student findStudentAndCoursesByStudentId(int theId);
+
+    void update(Student tempStudent);
+
+    void deleteStudentById(int theId);
 }
