@@ -2,6 +2,9 @@ package dev.karimshaaban.advancedmappings.entity;
 
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @Table(name = "instructor")
 public class Instructor {
@@ -24,6 +27,16 @@ public class Instructor {
     //Refresh => refresh parent refresh child
     //Detach => detach parent detach child
     private InstructorDetail instructorDetail;
+
+    //instructor can teach many courses
+    //lazy doesn't load all instructor courses when querying an instructor
+    //default for one to one : eager
+    //default for one to many : lazy
+    //default for many to one : eager
+    //default for many to many : lazy
+    @OneToMany(fetch = FetchType.LAZY,mappedBy = "instructor",cascade = {CascadeType.PERSIST, CascadeType.MERGE,
+            CascadeType.DETACH, CascadeType.REFRESH}) // mapped by instructor in course class
+    List<Course> courses;
 
     public Instructor() {
     }
@@ -72,6 +85,22 @@ public class Instructor {
 
     public void setInstructorDetail(InstructorDetail instructorDetail) {
         this.instructorDetail = instructorDetail;
+    }
+
+    public List<Course> getCourses() {
+        return courses;
+    }
+    //add convenience methods for bi-directional relationships
+    public void add(Course tempCourse){
+        if(courses == null){
+            courses = new ArrayList<>();
+        }
+        courses.add(tempCourse);
+        tempCourse.setInstructor(this);
+    }
+
+    public void setCourses(List<Course> courses) {
+        this.courses = courses;
     }
 
     @Override

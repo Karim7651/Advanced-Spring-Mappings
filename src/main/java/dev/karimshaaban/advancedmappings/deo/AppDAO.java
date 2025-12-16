@@ -1,7 +1,10 @@
 package dev.karimshaaban.advancedmappings.deo;
 
+import dev.karimshaaban.advancedmappings.entity.Course;
 import dev.karimshaaban.advancedmappings.entity.Instructor;
 import dev.karimshaaban.advancedmappings.entity.InstructorDetail;
+
+import java.util.List;
 
 public interface AppDAO {
     void save(Instructor theInstructor);
@@ -9,4 +12,14 @@ public interface AppDAO {
     void deleteInstructorById(int theId);
     InstructorDetail findInstructorDetailById(int theId);
     void deleteInstructorDetailById(int theId);
+
+    List<Course> findCoursesByInstructorId(int theId);
+    Instructor findInstructorByIdJoinFetch(int theId);
+    void update(Instructor instructor);
+    Course findCourseById(int theId);
+    void update(Course course);
+    void deleteCourseById(int theId);
+    void save(Course theCourse);
+
+    Course findCourseAndReviewsByCourseId(int theId);
 }
